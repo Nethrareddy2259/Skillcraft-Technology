@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SkillCraft To-Do App</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #e8e8e8, #ffffff);
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .todo-container {
+        width: 420px;
+        background: white;
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 0;
+        font-size: 24px;
+        color: #222;
+        font-weight: 700;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    input, button {
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid #ddd;
+        font-size: 15px;
+    }
+
+    button {
+        background: #3498db;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: 600;
+    }
+
+    button:hover {
+        background: #217ab5;
+    }
+
+    .tasks {
+        max-height: 330px;
+        overflow-y: auto;
+        margin-top: 15px;
+    }
+
+    .task {
+        padding: 12px;
+        background: #f7f7f7;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        border-left: 5px solid #3498db;
+        display: flex;
+        flex-direction: column;
+        transition: 0.2s;
+    }
+
+    .task.complete {
+        background: #d1ffd8;
+        border-left-color: #2ecc71;
+        text-decoration: line-through;
+    }
+
+    .task-details {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+    }
+
+    .task-time {
+        font-size: 12px;
+        color: #333;
+        margin-top: 5px;
+    }
+
+    .actions {
+        margin-top: 8px;
+        display: flex;
+        gap: 7px;
+    }
+
+    .edit-btn, .del-btn, .done-btn {
+        flex: 1;
+        padding: 8px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        color: white;
+        font-size: 13px;
+    }
+
+    .edit-btn { background: #f39c12; }
+    .del-btn { background: #e74c3c; }
+    .done-btn { background: #2ecc71; }
+
+    .edit-btn:hover { background: #d4860f; }
+    .del-btn:hover { background: #c0392b; }
+    .done-btn:hover { background: #27ae60; }
+
+</style>
+</head>
+<body>
+
+<div class="todo-container">
+    <h2>📝 SkillCraft To-Do App</h2>
+
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Enter task..." />
+        <input type="date" id="taskDate" />
+        <input type="time" id="taskTime" />
+        <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <div class="tasks" id="taskList"></div>
+</div>
+
+<script>
+let editId = null;
+
+function addTask() {
+    const text = document.getElementById("taskInput").value.trim();
+    const date = document.getElementById("taskDate").value;
+    const time = document.getElementById("taskTime").value;
+
+    if (!text) return alert("Please enter a task!");
+
+    if (editId) {
+        const taskDiv = document.getElementById(editId);
+        taskDiv.querySelector(".task-title").textContent = text;
+        taskDiv.querySelector(".task-time").textContent = `${date} • ${time}`;
+        editId = null;
+    } else {
+        createTask(text, date, time);
+    }
+
+    document.getElementById("taskInput").value = "";
+    document.getElementById("taskDate").value = "";
+    document.getElementById("taskTime").value = "";
+}
+
+function createTask(text, date, time) {
+    const taskList = document.getElementById("taskList");
+    const id = "task-" + Date.now();
+
+    const taskDiv = document.createElement("div");
+    taskDiv.className = "task";
+    taskDiv.id = id;
+
+    taskDiv.innerHTML = `
+        <div class="task-details">
+            <span class="task-title">${text}</span>
+        </div>
+        <div class="task-time">${date} • ${time}</div>
+
+        <div class="actions">
+            <button class="done-btn" onclick="markDone('${id}')">Done</button>
+            <button class="edit-btn" onclick="editTask('${id}')">Edit</button>
+            <button class="del-btn" onclick="deleteTask('${id}')">Delete</button>
+        </div>
+    `;
+
+    taskList.appendChild(taskDiv);
+}
+
+function markDone(id) {
+    document.getElementById(id).classList.toggle("complete");
+}
+
+function editTask(id) {
+    const taskDiv = document.getElementById(id);
+    const title = taskDiv.querySelector(".task-title").textContent;
+    const timeText = taskDiv.querySelector(".task-time").textContent.split(" • ");
+
+    document.getElementById("taskInput").value = title;
+    document.getElementById("taskDate").value = timeText[0];
+    document.getElementById("taskTime").value = timeText[1];
+
+    editId = id;
+}
+
+function deleteTask(id) {
+    document.getElementById(id).remove();
+}
+</script>
+
+</body>
+</html>

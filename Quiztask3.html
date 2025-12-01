@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillCraft – Quiz Game</title>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }
+
+    .quiz-box {
+        width: 350px;
+        padding: 25px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px cyan;
+    }
+
+    .question {
+        font-size: 18px;
+        margin: 15px 0;
+    }
+
+    .option {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 12px;
+        border-radius: 12px;
+        margin: 8px 0;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .option:hover {
+        background: rgba(255, 255, 255, 0.35);
+        transform: scale(1.03);
+    }
+
+    .btn {
+        margin-top: 15px;
+        padding: 12px 20px;
+        background: #17a2b8;
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn:hover {
+        background: #117684;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>🎮 Quiz Game</h2>
+
+    <div id="quiz">
+        <div class="question" id="questionText">Loading...</div>
+
+        <div id="options"></div>
+
+        <button class="btn" onclick="nextQuestion()">Next</button>
+    </div>
+
+    <div id="result" style="display:none;">
+        <h2>Your Score:</h2>
+        <h1 id="scoreText"></h1>
+        <button class="btn" onclick="restartQuiz()">Play Again</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "What is the capital of India?",
+            options: ["Delhi", "Mumbai", "Kolkata", "Hyderabad"],
+            answer: 0
+        },
+        {
+            q: "Who developed Java?",
+            options: ["Microsoft", "Sun Microsystems", "Google", "IBM"],
+            answer: 1
+        },
+        {
+            q: "HTML stands for?",
+            options: [
+                "Hyper Trainer Marking Language",
+                "Hyper Text Markup Language",
+                "High Text Machine Language",
+                "Hyper Text Managing Level"
+            ],
+            answer: 1
+        }
+    ];
+
+    let index = 0;
+    let score = 0;
+    let selected = -1;
+
+    function loadQuestion() {
+        selected = -1;
+        let q = questions[index];
+
+        document.getElementById("questionText").textContent = q.q;
+
+        let optionsHTML = "";
+        q.options.forEach((opt, i) => {
+            optionsHTML += `<div class='option' onclick='selectOption(${i})'>${opt}</div>`;
+        });
+
+        document.getElementById("options").innerHTML = optionsHTML;
+    }
+
+    function selectOption(i) {
+        selected = i;
+
+        let all = document.querySelectorAll(".option");
+        all.forEach(a => a.style.background = "rgba(255,255,255,0.2)");
+
+        all[i].style.background = "rgba(0,255,255,0.4)";
+    }
+
+    function nextQuestion() {
+        if (selected === -1) {
+            alert("Please select an answer!");
+            return;
+        }
+
+        if (selected === questions[index].answer) {
+            score++;
+        }
+
+        index++;
+
+        if (index < questions.length) {
+            loadQuestion();
+        } else {
+            endQuiz();
+        }
+    }
+
+    function endQuiz() {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        document.getElementById("scoreText").textContent = score + " / " + questions.length;
+    }
+
+    function restartQuiz() {
+        index = 0;
+        score = 0;
+        document.getElementById("quiz").style.display = "block";
+        document.getElementById("result").style.display = "none";
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>

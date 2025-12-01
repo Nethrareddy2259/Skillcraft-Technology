@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillCraft Stopwatch</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+    }
+
+    .title {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px cyan;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        text-align: center;
+        width: 350px;
+    }
+
+    #display {
+        font-size: 45px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px #00eaff;
+    }
+
+    .btn {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 8px;
+        transition: 0.3s;
+        color: white;
+    }
+
+    .start {
+        background: #28a745;
+    }
+    .start:hover {
+        background: #1d7f34;
+        transform: scale(1.05);
+    }
+
+    .stop {
+        background: #dc3545;
+    }
+    .stop:hover {
+        background: #b32b38;
+        transform: scale(1.05);
+    }
+
+    .reset {
+        background: #ffc107;
+        color: black;
+    }
+    .reset:hover {
+        background: #d4a307;
+        transform: scale(1.05);
+    }
+
+    .lap {
+        background: #17a2b8;
+    }
+    .lap:hover {
+        background: #117684;
+        transform: scale(1.05);
+    }
+
+    .laps {
+        margin-top: 20px;
+        max-height: 150px;
+        overflow-y: auto;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .lap-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 12px;
+        margin: 5px 0;
+        border-radius: 8px;
+        backdrop-filter: blur(10px);
+    }
+</style>
+</head>
+
+<body>
+
+<h2 class="title">⏱ SkillCraft Stopwatch</h2>
+
+<div class="container">
+    <div id="display">00:00:00</div>
+
+    <button class="btn start" onclick="startStop()">Start</button>
+    <button class="btn lap" onclick="addLap()">Lap</button>
+    <button class="btn reset" onclick="resetWatch()">Reset</button>
+
+    <div class="laps" id="laps"></div>
+</div>
+
+<script>
+    let ms = 0, s = 0, m = 0;
+    let timer;
+    let running = false;
+
+    function startStop() {
+        if (!running) {
+            running = true;
+            timer = setInterval(update, 10);
+            document.querySelector(".start").textContent = "Pause";
+            document.querySelector(".start").classList.remove("start");
+            document.querySelector(".start").classList.add("stop");
+        } else {
+            running = false;
+            clearInterval(timer);
+            document.querySelector(".stop").textContent = "Start";
+            document.querySelector(".stop").classList.remove("stop");
+            document.querySelector(".btn").classList.add("start");
+        }
+    }
+
+    function update() {
+        ms++;
+        if (ms === 100) {
+            ms = 0;
+            s++;
+        }
+        if (s === 60) {
+            s = 0;
+            m++;
+        }
+        displayTime();
+    }
+
+    function displayTime() {
+        let mStr = m < 10 ? "0" + m : m;
+        let sStr = s < 10 ? "0" + s : s;
+        let msStr = ms < 10 ? "0" + ms : ms;
+
+        document.getElementById("display").textContent = `${mStr}:${sStr}:${msStr}`;
+    }
+
+    function resetWatch() {
+        running = false;
+        clearInterval(timer);
+        ms = s = m = 0;
+        displayTime();
+        document.getElementById("laps").innerHTML = "";
+    }
+
+    function addLap() {
+        let lapList = document.getElementById("laps");
+        let newLap = document.createElement("div");
+        newLap.className = "lap-item";
+        newLap.textContent = `Lap: ${document.getElementById("display").textContent}`;
+        lapList.appendChild(newLap);
+    }
+</script>
+
+</body>
+</html>

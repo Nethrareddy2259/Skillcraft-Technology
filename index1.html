@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Landing Page - SkillCraft Assignment</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* ----- Header / Navigation Bar ----- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      transition: 0.4s ease;
+      z-index: 1000;
+    }
+
+    header.scrolled {
+      background-color: #0f3460;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      color: white;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #00bcd4;
+      bottom: -4px;
+      left: 0;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ----- Hero Section ----- */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #00e0ff, #a9ff68);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      color: #e0e0e0;
+    }
+
+    /* ----- About Section ----- */
+    #about {
+      background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    #about h2 {
+      color: #0f3460;
+      font-size: 2.4rem;
+      margin-bottom: 25px;
+    }
+
+    #about p {
+      max-width: 850px;
+      margin: 0 auto;
+      color: #333;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .about-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .about-card {
+      width: 260px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 25px;
+      transition: transform 0.3s ease;
+    }
+
+    .about-card:hover {
+      transform: scale(1.05);
+    }
+
+    .about-card h3 {
+      color: #0077b6;
+    }
+
+    .about-card p {
+      color: #555;
+      margin-top: 10px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* ----- Contact Section ----- */
+    #contact {
+      padding: 100px 20px;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    #contact h2 {
+      font-size: 2.2rem;
+      color: #0f3460;
+      margin-bottom: 20px;
+    }
+
+    #contact p {
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.7;
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    .contact-info {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-top: 30px;
+    }
+
+    .contact-info a {
+      color: #0077b6;
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* ----- Footer ----- */
+    footer {
+      background: #0f3460;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* ----- Responsive Design ----- */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 15px 25px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .about-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="navbar">
+    <div class="logo">SkillCraft Assignment</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h1>Welcome to Skillcraft Technology</h1>
+    <p>A responsive and interactive landing page built for SkillCraft Technology's Web Development Task 1.</p>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About SkillCraft Technology</h2>
+    <p>
+      <strong>SkillCraft Technology</strong> is a leading IT training and development organization dedicated to empowering learners
+      with industry-ready skills. Their programs focus on bridging the gap between classroom learning and real-world application through
+      hands-on projects and guided mentorship.
+    </p>
+
+    <div class="about-cards">
+      <div class="about-card">
+        <h3>🎯 Their Goal</h3>
+        <p>To shape the next generation of developers and innovators through practical, creative, and skill-based learning.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>💻 What They Offer</h3>
+        <p>SkillCraft provides web development, AI, and technology training programs designed for real-world problem solving.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>🌟 Why It Stands Out</h3>
+        <p>SkillCraft combines creativity, mentorship, and hands-on experience to help students transform into professionals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you! Reach out to SkillCraft Technology using the details below:</p>
+
+    <div class="contact-info">
+      <p>📧 <strong>Email:</strong> <a href="mailto:info@skillcraft.com">info@skillcraft.com</a></p>
+      <p>📞 <strong>Phone:</strong> +91 98765 43210</p>
+      <p>📍 <strong>Address:</strong> Hyderabad, Telangana, India</p>
+    </div>
+
+    <div style="margin-top: 25px;">
+      <p><strong>Follow SkillCraft:</strong></p>
+      <a href="https://www.linkedin.com" target="_blank" style="margin: 0 10px;">LinkedIn</a> |
+      <a href="https://github.com" target="_blank" style="margin: 0 10px;">GitHub</a> |
+      <a href="https://instagram.com" target="_blank" style="margin: 0 10px;">Instagram</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Created by Nethra Reddy | SkillCraft Technology Assignment
+  </footer>
+
+  <!-- JavaScript for Scroll Effect -->
+  <script>
+    window.addEventListener("scroll", function() {
+      const navbar = document.getElementById("navbar");
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+
+</body>
+</html>
